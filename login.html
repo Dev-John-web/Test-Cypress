@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <form class="login-box" id="form-login" onsubmit="fazerLogin(event)">
+            <h2>Login</h2>
+            
+            <div class="login-campo">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" placeholder="seu@email.com" required>
+            </div>
+            
+            <div class="login-campo">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" placeholder="Digite sua senha" required>
+            </div>
+            
+            <button type="submit" id="btn-login">Entrar</button>
+            
+            <div id="mensagem-login" class="login-mensagem-resultado"></div>
+            
+            <a href="index.html" class="login-link-voltar">← Voltar ao início</a>
+        </form>
+    </div>
+
+    <script>
+        function fazerLogin(event) {
+            event.preventDefault(); // Impede o recarregamento da página
+            
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-senha').value;
+            const msg = document.getElementById('mensagem-login');
+            
+            // Limpa classes de feedback anteriores mantendo a base
+            msg.className = 'login-mensagem-resultado';
+            
+            if (email === 'teste@email.com' && senha === '12345678') {
+                msg.textContent = '✔ Login realizado com sucesso! Redirecionando...';
+                msg.classList.add('login-msg-sucesso');
+                
+                document.getElementById('btn-login').disabled = true;
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                msg.textContent = '❌ E-mail ou senha incorretos.';
+                msg.classList.add('login-msg-erro');
+            }
+        }
+    </script>
+</body>
+</html>
